@@ -210,10 +210,10 @@ public static class FastJsonExtract {
     foreach ($c in $champsList) {
       $k = $c.key
       $cid = $c.id
-      $jobs += @{ kind = "opgg"; url = "https://op.gg/zh-tw/lol/modes/aram-mayhem/$k/augments"; path = "$opggDir\${k}_aug.rsc" }
-      $jobs += @{ kind = "opgg"; url = "https://op.gg/zh-tw/lol/modes/aram-mayhem/$k/items"; path = "$opggDir\${k}_items.rsc" }
-      $jobs += @{ kind = "opgg"; url = "https://op.gg/zh-tw/lol/modes/aram-mayhem/$k/build"; path = "$opggDir\${k}_build.rsc" }
-      $jobs += @{ kind = "aramgg"; url = "https://aramgg.com/zh-TW/champion-stats/$cid"; path = "$aramggDir\${cid}.html" }
+      $jobs += @{ kind = "opgg"; url = "https://op.gg/zh-tw/lol/modes/aram-mayhem/$k/augments"; path = (Join-Path $opggDir "${k}_aug.rsc") }
+      $jobs += @{ kind = "opgg"; url = "https://op.gg/zh-tw/lol/modes/aram-mayhem/$k/items"; path = (Join-Path $opggDir "${k}_items.rsc") }
+      $jobs += @{ kind = "opgg"; url = "https://op.gg/zh-tw/lol/modes/aram-mayhem/$k/build"; path = (Join-Path $opggDir "${k}_build.rsc") }
+      $jobs += @{ kind = "aramgg"; url = "https://aramgg.com/zh-TW/champion-stats/$cid"; path = (Join-Path $aramggDir "${cid}.html") }
     }
 
     $totalJobs = $jobs.Count
@@ -437,10 +437,10 @@ public static class FastJsonExtract {
     $cid = [int]$c.id
     $scid = [string]$cid
 
-    $augFile = "$opggDir\${k}_aug.rsc"
-    $itmFile = "$opggDir\${k}_items.rsc"
-    $bldFile = "$opggDir\${k}_build.rsc"
-    $agFile = "$aramggDir\${cid}.html"
+    $augFile = Join-Path $opggDir "${k}_aug.rsc"
+    $itmFile = Join-Path $opggDir "${k}_items.rsc"
+    $bldFile = Join-Path $opggDir "${k}_build.rsc"
+    $agFile = Join-Path $aramggDir "${cid}.html"
     if (-not (Test-Path $augFile) -or -not (Test-Path $itmFile) -or -not (Test-Path $bldFile)) { continue }
 
     # 1. OP.GG Augments

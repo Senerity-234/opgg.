@@ -4,6 +4,19 @@
 
 ---
 
+## 版本 1.4（2026-12-15）· 標籤 `v1.4`
+**主題：修復 GitHub Actions 排程抓取失敗 × 跨平台路徑修正 × Patch 16.24 資料同步**
+
+* **修復 GitHub Actions `Checkout repository` 失敗問題**
+  * 根因：倉庫名稱 `opgg.` 結尾帶有句點，在 `windows-latest` Runner 上因 Windows 檔案系統自動截斷路徑尾端句點，導致 `actions/checkout` 每次都報錯 `Directory 'D:\a\opgg.\opgg.' does not exist` 而無法執行同步。
+  * 將 [.github/workflows/sync-data.yml](.github/workflows/sync-data.yml) 切換為 **`ubuntu-latest`**（原生支援尾端句點目錄）、升級 `actions/checkout@v7`（消除 Node.js 20 淘汰警告），並將自動提交步驟改為標準 Bash 條件語法。
+* **同步腳本跨平台路徑修正**
+  * 將 [sync_data.ps1](sync_data.ps1) 中少數硬編碼的反斜線路徑（`opgg_cache\`、`aramgg_cache\`）全數改為 `Join-Path`，確保在 Linux `pwsh` 與 Windows PowerShell 皆可正常讀寫快取。
+* **資料升級至 Patch 16.24（16.24.1）**
+  * 實測完整抓取 OP.GG、ARAMGG、Riot DataDragon 與 Meraki 最新資料（173 位英雄、260 個海克斯、168 件裝備）並更新 `data.js`。
+
+---
+
 ## 版本 1.3（2026-11-18）· 標籤 `v1.3`
 **主題：修復單一定位英雄點擊異常 × 跨版本 SafeJson 序列化 × 歷史冗餘樣式精簡**
 

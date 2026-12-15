@@ -10,24 +10,23 @@ permissions:
 
 jobs:
   sync:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run data sync script
         shell: pwsh
-        run: |
-          .\sync_data.ps1
+        run: ./sync_data.ps1
 
       - name: Commit and push updated data.js
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.js
-          if (!(git diff --cached --quiet)) {
+          if ! git diff --cached --quiet; then
             git commit -m "chore: sync latest OP.GG, ARAMGG and Riot DataDragon data"
             git push
-          } else {
+          else
             echo "No changes to data.js"
-          }
+          fi
